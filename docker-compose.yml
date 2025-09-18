@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  chat-docs-app:
+    build: .
+    image: chat-docs-app:latest
+    container_name: chat-docs-app
+    ports:
+      - "8081:8081"
+    environment:
+      # Provide your API key at runtime via env or .env file (recommended)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./input_docs:/app/input_docs
+      - ./db:/app/db
+    restart: unless-stopped
+
